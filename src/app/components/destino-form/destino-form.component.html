@@ -1,0 +1,57 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <form [formGroup]="destinoForm" (ngSubmit)="onSubmit()" class="card p-4 shadow">
+        <h3 class="text-center mb-4">✨ Agregar Nuevo Destino</h3>
+        
+        <div class="mb-3">
+          <label class="form-label">Nombre del Destino</label>
+          <input type="text" class="form-control" formControlName="nombre" 
+                 placeholder="Ej: París, Tokio, Nueva York">
+          
+          <div *ngIf="destinoForm.get('nombre')?.invalid && destinoForm.get('nombre')?.touched" 
+               class="text-danger mt-2">
+            <div *ngIf="destinoForm.get('nombre')?.hasError('required')" class="small">
+              ⚠️ El nombre del destino es requerido
+            </div>
+            <div *ngIf="destinoForm.get('nombre')?.hasError('longitudMinima')" class="small">
+              ⚠️ Mínimo {{destinoForm.get('nombre')?.errors?.['longitudMinima']?.longitudRequerida}} caracteres
+              (tienes: {{destinoForm.get('nombre')?.errors?.['longitudMinima']?.longitudActual}})
+            </div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-control" formControlName="descripcion" rows="3"
+                    placeholder="Ej: La ciudad del amor, conocida por la Torre Eiffel..."></textarea>
+          
+          <div *ngIf="destinoForm.get('descripcion')?.invalid && destinoForm.get('descripcion')?.touched" 
+               class="text-danger mt-2">
+            <div *ngIf="destinoForm.get('descripcion')?.hasError('required')" class="small">
+              ⚠️ La descripción es requerida
+            </div>
+            <div *ngIf="destinoForm.get('descripcion')?.hasError('longitudMinima')" class="small">
+              ⚠️ Mínimo {{destinoForm.get('descripcion')?.errors?.['longitudMinima']?.longitudRequerida}} caracteres
+              (tienes: {{destinoForm.get('descripcion')?.errors?.['longitudMinima']?.longitudActual}})
+            </div>
+          </div>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary btn-lg" [disabled]="destinoForm.invalid">
+            🚀 Agregar a Mi Lista
+          </button>
+        </div>
+
+        <div *ngIf="destinoForm.valid && destinoForm.dirty" class="alert alert-success mt-3 mb-0">
+          ✅ El formulario es válido y está listo para enviar
+        </div>
+      </form>
+
+      <div class="text-center mt-3">
+        <a routerLink="/destinos" class="btn btn-outline-secondary">← Volver a la lista</a>
+      </div>
+    </div>
+  </div>
+</div>
